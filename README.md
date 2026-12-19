@@ -93,13 +93,15 @@ To execute an algorithm, run the following command with the corresponding config
 $ script/run.sh <CONFIG_FILE>
 ```
 
-To run multiple experiments simultaneously, add the required parameters to the corresponding templates, then execute the following command.
+This repository is already configured to reproduce the artifact presented in the paper by executing the following two commands in order.
+
+> ``NOTE:`` The following two commands must be executed **SEQUENTIALLY**, as running them simultaneously will produce incorrect results and errors.
 
 ```bash
-# To run lossy algorithms defined in evaluate.sh
+# To reproduce results of lossy algorithms
 $ script/evaluate.sh lossy
 
-# To run lossless algorithms defined in evaluate.sh
+# To reproduce results of lossless algorithms
 $ script/evaluate.sh lossless
 ```
 
@@ -115,6 +117,7 @@ Statistical output of each execution is appended to the ``out/experiments.csv`` 
 | ``Compression ratio`` | Ratio of original data size to compressed data size. |
 | ``mse`` | Mean squared error of the reconstructed data. |
 | ``rmse`` | Root mean squared error of the reconstructed data. |
+| ``nrmse`` | Normalized root mean squared error of the reconstructed data. |
 | ``mae`` | Mean absolute error of the reconstructed data. |
 | ``snr`` | Signal-to-noise ratio of the reconstructed data. |
 | ``psnr`` | Peak signal-to-noise ratio of the reconstructed data. |
