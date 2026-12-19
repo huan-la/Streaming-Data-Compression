@@ -95,7 +95,7 @@ $ script/run.sh <CONFIG_FILE>
 
 This repository is already configured to reproduce the artifact presented in the paper by executing the following two commands in order.
 
-> ``NOTE:`` The following two commands must be executed **SEQUENTIALLY**, as running them simultaneously will produce incorrect results and errors.
+> ``NOTE:`` The following two commands must be executed **SEQUENTIALLY**, as running them simultaneously will produce incorrect results and system errors.
 
 ```bash
 # To reproduce results of lossy algorithms
