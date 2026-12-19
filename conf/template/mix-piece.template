@@ -6,6 +6,6 @@
     "algorithm": {
         "name": "mix-piece",
         "error": <ERROR>,
-        "n_segment": <NUM_SEGMENT>
+        "n_segment": 50
     }
 }
