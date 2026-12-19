@@ -40,6 +40,8 @@ def load_monitor(file):
         
     return max_vsz, max_rss
 
+def nrmse(origin_data, approx_data):
+    return rmse(origin_data, approx_data) / (np.max(origin_data) - np.min(origin_data))
 
 def rmse(origin_data, approx_data):
     return np.sqrt(np.square(origin_data - approx_data).mean())
@@ -104,6 +106,7 @@ if __name__ == "__main__":
     print("Compress Ratio:", compressratio(DATA, COMPRESS))
     print("MSE:", mse(origin_data, approx_data))
     print("RMSE:", rmse(origin_data, approx_data))
+    print("NRMSE:", nrmse(origin_data, approx_data))
     print("MAE:", mae(origin_data, approx_data))
     print("SNR:", snr(origin_data, approx_data))
     print("PSNR:", psnr(origin_data, approx_data))
