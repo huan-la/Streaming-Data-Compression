@@ -156,7 +156,7 @@ This family partitions a data stream into multiple segments, with each represent
 * `semi-mixed-pla` : An Online PLA Algorithm with Maximum Error Bound for Generating Optimal Mixed‐segments. (Link: https://link.springer.com/article/10.1007/s13042-019-01052-y)
 * `mix-piece` : Flexible Grouping of Linear Segments for Highly Accurate Lossy Compression of Time Series Data. (Link: https://link.springer.com/article/10.1007/s00778-024-00862-z)
 <a id="ioriented-pla"></a>
-* `ioriented-pla` : Our implementation defaults to IOrientedPLA+. To run IOrientedPLA, simply comment out the call to `__feasible_rectangle()` in the `serialize()` function of the `ioriented-pla.cpp` file and recompile the algorithm.
+* `ioriented-pla` : Our implementation defaults to IOrientedPLA+. To run IOrientedPLA, simply comment out the call to `__feasible_rectangle()` in the `serialize()` function of the `ioriented-pla.cpp` file and then recompile the algorithm.
 
 ### Piecewise polynomial approximation:
 This family partitions a data stream into multiple segments, with each represented by a **polynomial of degree k**, where k is a predefined hyperparameter.
