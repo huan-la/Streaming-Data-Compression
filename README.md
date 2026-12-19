@@ -95,7 +95,9 @@ $ script/run.sh <CONFIG_FILE>
 
 This repository is already configured to reproduce the artifact presented in the paper by executing the following two commands in order.
 
-> ``NOTE:`` The following two commands must be executed **SEQUENTIALLY**, as running them simultaneously will produce incorrect results and system errors.
+> ``NOTE:`` The following two commands must be executed **SEQUENTIALLY**, as running them simultaneously will produce incorrect results and systerm errors.
+
+> ``NOTE:`` The default implementation is IOrientedPLA+. To run IOrientedPLA, please refer to the [GUIDE](#ioriented-pla) below.
 
 ```bash
 # To reproduce results of lossy algorithms
@@ -135,7 +137,7 @@ Statistical output of each execution is appended to the ``out/experiments.csv`` 
 
 
 ## Algorithms
-All algorithms from prior work that we have re-implemented are listed below. For the sake of consistency, our naming conventions might look different from those used by the original authors, since some algorithms were not explicitly named in the original papers.
+All algorithms from prior work that we have re-implemented are listed below. For the sake of consistency, our naming conventions might look different from those used by the original authors, since some algorithms were not explicitly named in the original papers. The implementation for algorithms are all located in ``src/c++/`` directory.
 
 ### Piecewise constant approximation:
 This family partitions a data stream into multiple segments, with each represented by a **constant value**.
@@ -153,7 +155,8 @@ This family partitions a data stream into multiple segments, with each represent
 * `semi-optimal-pla` : An Optimal Online Semi-Connected PLA Algorithm With Maximum Error Bound. (Link: https://ieeexplore.ieee.org/document/9039677)
 * `semi-mixed-pla` : An Online PLA Algorithm with Maximum Error Bound for Generating Optimal Mixed‐segments. (Link: https://link.springer.com/article/10.1007/s13042-019-01052-y)
 * `mix-piece` : Flexible Grouping of Linear Segments for Highly Accurate Lossy Compression of Time Series Data. (Link: https://link.springer.com/article/10.1007/s00778-024-00862-z)
-* `ioriented-pla` : Our implementation defaults to IOrientedPLA+. To run IOrientedPLA, simply comment out the call to `__feasible_rectangle()` in the `serialize()` function of the `ioriented-pla.cpp` file.
+<a id="ioriented-pla"></a>
+* `ioriented-pla` : Our implementation defaults to IOrientedPLA+. To run IOrientedPLA, simply comment out the call to `__feasible_rectangle()` in the `serialize()` function of the `ioriented-pla.cpp` file and recompile the algorithm.
 
 ### Piecewise polynomial approximation:
 This family partitions a data stream into multiple segments, with each represented by a **polynomial of degree k**, where k is a predefined hyperparameter.
