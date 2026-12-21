@@ -3,6 +3,7 @@
 # Preprocessing config
 python3 src/python/validate.py $1 > .temp
 FLAG=$?
+RUN_STAT=${2:-True}
 
 if [[ $FLAG == 1 ]]; then
     echo "Algorithm is not supported."
@@ -30,18 +31,25 @@ bin/main $DATA $COMPRESS $DECOMPRESS $INTERVAL $ALGO
 
 # Statistic phase
 echo -e "\n-------------------------"
-echo "Start statisticizing..."
-python3 src/python/statistics.py $DATA $DECOMPRESS $COMPRESS > .statistic
 
 if [[ ! -f out/experiments.csv ]]; then
-    echo "Dataset,Algorithm,Error,Compression ratio,mse,rmse,mae,snr,psnr,max_e,min_e,max_vsz,max_rss,c_time,c_avg_latency,c_max_latency,d_time,max_d_time" >> out/experiments.csv
+    echo "dataset,algorithm,error bound/buffer size,compression ratio,mse,rmse,nrmse,mae,snr,psnr,max_e,min_e,correlation,ssim,max_vsz,max_rss,c_time,c_avg_latency,c_max_latency,d_time,max_d_time" >> out/experiments.csv
 fi
 
 echo -n $DATA,$(echo $ALGO | awk -F " " '{print $1}'),$(echo $ALGO | awk -F " " '{print $2}') >> out/experiments.csv
-cat .statistic | while read line; do
-    echo $line
-    echo -n ,$(echo $line | awk -F ":" '{print $2}' | xargs) >> out/experiments.csv 
-done
+if [[ "${RUN_STAT,,}" == "true" ]]; then
+    echo "Start statisticizing..."
+    python3 src/python/statistics.py $DATA $DECOMPRESS $COMPRESS > .statistic
+    cat .statistic | while read line; do
+        echo $line
+        echo -n ,$(echo $line | awk -F ":" '{print $2}' | xargs) >> out/experiments.csv
+    done
+else
+    echo "Start statisticizing..."
+    echo "!!! Get from previous run !!!"
+    PREV_STATS=$(awk -F',' 'NF >= 4 { line = $0 } END { print line }' out/experiments.csv | tr -d '\r' | cut -d',' -f4-16)
+    echo -n ",${PREV_STATS}" >> out/experiments.csv
+fi
 
 echo ,$(cat .time | grep -oE '[0-9]+\.[0-9]+|[0-9]+' | paste -sd, -) >> out/experiments.csv
 rm -f .statistic .mon .time .temp
