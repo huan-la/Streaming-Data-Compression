@@ -67,7 +67,12 @@ if [[ $1 == "lossy" ]]; then
                     echo "Compress $NAME with ERROR=${ERROR[$INDEX]} and ALGO=$ALGO"
                     echo "###############"
                     echo ""
-                    script/run.sh conf/$ALGO.json
+                    
+                    if [[ $i == 0 ]]; then
+                        script/run.sh conf/$ALGO.json true
+                    else
+                        script/run.sh conf/$ALGO.json false
+                    fi
 
                     if [[ $? -ne 0 ]]; then
                         echo "Compression Failed on index $INDEX!!!"
@@ -95,7 +100,13 @@ elif [[ $1 == "lossless" ]]; then
                     echo "Compress $NAME with lossless ALGO=$ALGO"
                     echo "###############"
                     echo ""
-                    script/run.sh conf/$ALGO.json
+                    
+                    if [[ $i == 0 ]]; then
+                        script/run.sh conf/$ALGO.json true
+                    else
+                        script/run.sh conf/$ALGO.json false
+                    fi
+
 
                     if [[ $? -ne 0 ]]; then
                         echo "Compression Failed on index $INDEX!!!"
