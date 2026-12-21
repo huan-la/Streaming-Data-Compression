@@ -57,21 +57,20 @@ namespace SwingFilter {
             this->l_line = new Line(l_line.get_slope(), l_line.get_intercept());
         }
         else {
-            if (this->l_line->subs(p.x) > p.y + this->error || p.y - this->error > this->u_line->subs(p.x)) {
+            if (this->l_line->subs(p.x) - p.y - this->error > EPS || p.y - this->error - this->u_line->subs(p.x) > EPS) {
                 double A_ig = this->A_num / this->A_den;
                 double temp = A_ig > this->u_line->get_slope() ? this->u_line->get_slope() : A_ig;
                 double a_ig = temp > this->l_line->get_slope() ? temp : this->l_line->get_slope();
                 double b_ig = this->pivot->y - a_ig * this->pivot->x;
                 
-                Line line(a_ig, b_ig);
-                this->curr_end = new Point2D(p.x-1, line.subs(p.x-1));
+                this->curr_end = new Point2D(p.x-1, a_ig * (p.x-1) + b_ig);
                 this->yield();
                 delete this->prev_end;
                 this->prev_end = this->curr_end; 
                 this->curr_end = nullptr;
 
                 delete this->pivot;
-                this->pivot = new Point2D(p.x-1, line.subs(p.x-1));
+                this->pivot = new Point2D(p.x-1, a_ig * (p.x-1) + b_ig);
                 
                 Line u_line = Line::line(*this->pivot, Point2D(p.x, p.y+this->error));
                 Line l_line = Line::line(*this->pivot, Point2D(p.x, p.y-this->error));
@@ -85,12 +84,12 @@ namespace SwingFilter {
             else {
                 if (p.y + this->error < this->u_line->subs(p.x)) {
                     Line u_line = Line::line(*this->pivot, Point2D(p.x, p.y+this->error));
-                    this->u_line = new Line(u_line.get_slope(), u_line.get_intercept());
+                    this->u_line->set(u_line.get_slope(), u_line.get_intercept());
                 }
                 
                 if (p.y - this->error > this->l_line->subs(p.x)) {
                     Line l_line = Line::line(*this->pivot, Point2D(p.x, p.y-this->error));
-                    this->l_line = new Line(l_line.get_slope(), l_line.get_intercept());
+                    this->l_line->set(l_line.get_slope(), l_line.get_intercept());
                 }
             }
         }
