@@ -6,6 +6,6 @@
     "algorithm": {
         "name": "kangaroo",
         "size": <BUFFER_SIZE>,
-        "window": <WINDOW_SIZE>
+        "window": 32
     }
 }
